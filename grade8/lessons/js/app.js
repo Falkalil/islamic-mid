@@ -146,7 +146,7 @@ const wordHtml = (w, i, cls) => `<span class="w ${cls || ''}" data-i="${i}">${w}
 function memoCard(host, src, key, extra = {}) {
   let words, label, quran = false, page;
   if (src[0] === 'q') { const r = quranRef(src[1]); if (!r) { console.error('memo: آية غير معرّفة', src); return; } words = r.words; label = r.label; quran = true; }
-  else { const h = HAD[src[1]]; if (!h) { console.error('memo: حديث غير معرّف', src); return; } words = h.t.split(/\s+/); label = h.src; page = h.p; }
+  else { const h = HAD[src[1]]; if (!h) { console.error('memo: حديث غير معرّف', src); return; } words = h.t.replace(/\{\{q:([^}]+)\}\}/g, (m, sp) => { const r = quranRef(sp); return r ? '﴿ ' + r.text + ' ﴾' : ''; }).split(/\s+/); label = h.src; page = h.p; }
   const c = card(host, (extra.h || (quran ? '🧠 أحفظُ الآية' : '🧠 أحفظُ الحديث')) + (page ? ' ' + pg(page) : ''), '', 'memo');
   const seedOf = s => { let h = 2166136261; for (const ch of s) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return h >>> 0; };
   let seed = seedOf(key), pct = 0, ord = [], shown = new Set(), runT = 0;
